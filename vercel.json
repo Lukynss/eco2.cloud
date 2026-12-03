@@ -1,0 +1,21 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/cs", "destination": "/cs/index.html" },
+    { "source": "/cs/how-it-works", "destination": "/cs/how-it-works/index.html" },
+    { "source": "/cs/co2-levels", "destination": "/cs/co2-levels/index.html" },
+    { "source": "/cs/ndir-vs-eco2", "destination": "/cs/ndir-vs-eco2/index.html" },
+    { "source": "/cs/science", "destination": "/cs/science/index.html" },
+    { "source": "/cs/story", "destination": "/cs/story/index.html" },
+    { "source": "/cs/faq", "destination": "/cs/faq/index.html" },
+    { "source": "/how-it-works", "destination": "/how-it-works/index.html" },
+    { "source": "/co2-levels", "destination": "/co2-levels/index.html" },
+    { "source": "/ndir-vs-eco2", "destination": "/ndir-vs-eco2/index.html" },
+    { "source": "/science", "destination": "/science/index.html" },
+    { "source": "/story", "destination": "/story/index.html" },
+    { "source": "/faq", "destination": "/faq/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

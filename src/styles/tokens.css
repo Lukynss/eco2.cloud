@@ -1,0 +1,146 @@
+:root {
+  color-scheme: light dark;
+
+  /* Typography — Manrope Variable + IBM Plex Mono */
+  --font-sans: 'Manrope Variable', 'Manrope', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Unified Border Radii */
+  --radius-panel: 20px;
+  --radius-item: 12px;
+  --radius-pill: 9999px;
+
+  /* Light theme — Vercel / VibeKeyboard crisp alabaster & pure white */
+  --surface-canvas-light: #FBFBFD;
+  --surface-elevated-light: #FFFFFF;
+  --surface-muted-light: #F2F3F6;
+  --ink-primary-light: #111113;
+  --ink-secondary-light: #5A5B64;
+  --ink-muted-light: #868792;
+  --border-subtle-light: rgb(17 17 19 / 0.085);
+  --border-strong-light: rgb(17 17 19 / 0.2);
+  --rim-highlight-light: rgb(255 255 255 / 0.92);
+  --accent-light: #111113;
+  --accent-hover-light: #27272B;
+  --accent-ink-light: #FFFFFF;
+  --signal-light: #16A34A;
+  --slider-track-light: rgb(17 17 19 / 0.12);
+
+  --header-bg-light: rgb(251 251 253 / 0.78);
+  --nav-pill-bg-light: rgb(255 255 255 / 0.72);
+  --shadow-tint-light: rgb(17 17 19 / 0.06);
+  --scrollbar-track-light: #F2F3F6;
+  --scrollbar-thumb-light: #B4B5BE;
+
+  /* Dark theme — Vercel true obsidian & graphite */
+  --surface-canvas-dark: #09090B;
+  --surface-elevated-dark: #111114;
+  --surface-muted-dark: #18181C;
+  --ink-primary-dark: #F5F5F7;
+  --ink-secondary-dark: #A1A1AA;
+  --ink-muted-dark: #71717A;
+  --border-subtle-dark: rgb(255 255 255 / 0.09);
+  --border-strong-dark: rgb(255 255 255 / 0.22);
+  --rim-highlight-dark: rgb(255 255 255 / 0.07);
+  --accent-dark: #F5F5F7;
+  --accent-hover-dark: #FFFFFF;
+  --accent-ink-dark: #09090B;
+  --signal-dark: #4ADE80;
+  --slider-track-dark: rgb(255 255 255 / 0.14);
+
+  --header-bg-dark: rgb(9 9 11 / 0.78);
+  --nav-pill-bg-dark: rgb(24 24 28 / 0.75);
+  --shadow-tint-dark: rgb(0 0 0 / 0.5);
+  --scrollbar-track-dark: #111114;
+  --scrollbar-thumb-dark: #3F3F46;
+
+  /* Constant dark studio hardware stage */
+  --studio-bg: #0C0C0E;
+  --studio-surface: #141418;
+  --studio-surface-raised: #1C1C22;
+  --studio-ink: #F5F5F7;
+  --studio-ink-secondary: #A1A1AA;
+  --studio-ink-muted: #71717A;
+  --studio-border: rgb(255 255 255 / 0.09);
+  --studio-border-strong: rgb(255 255 255 / 0.22);
+
+  /* Semantic tokens */
+  --surface-canvas: var(--surface-canvas-light);
+  --surface-elevated: var(--surface-elevated-light);
+  --surface-muted: var(--surface-muted-light);
+  --ink-primary: var(--ink-primary-light);
+  --ink-secondary: var(--ink-secondary-light);
+  --ink-muted: var(--ink-muted-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --rim-highlight: var(--rim-highlight-light);
+  --accent: var(--accent-light);
+  --accent-hover: var(--accent-hover-light);
+  --accent-ink: var(--accent-ink-light);
+  --signal: var(--signal-light);
+  --slider-track: var(--slider-track-light);
+  --header-bg: var(--header-bg-light);
+  --nav-pill-bg: var(--nav-pill-bg-light);
+  --shadow-tint: var(--shadow-tint-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+
+  --z-base: 1;
+  --z-sticky-header: 30;
+  --z-popover: 50;
+  --z-skip-link: 70;
+
+  @media (prefers-color-scheme: dark) {
+    --surface-canvas: var(--surface-canvas-dark);
+    --surface-elevated: var(--surface-elevated-dark);
+    --surface-muted: var(--surface-muted-dark);
+    --ink-primary: var(--ink-primary-dark);
+    --ink-secondary: var(--ink-secondary-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --rim-highlight: var(--rim-highlight-dark);
+    --accent: var(--accent-dark);
+    --accent-hover: var(--accent-hover-dark);
+    --accent-ink: var(--accent-ink-dark);
+    --signal: var(--signal-dark);
+    --slider-track: var(--slider-track-dark);
+    --header-bg: var(--header-bg-dark);
+    --nav-pill-bg: var(--nav-pill-bg-dark);
+    --shadow-tint: var(--shadow-tint-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --surface-canvas: light-dark(var(--surface-canvas-light), var(--surface-canvas-dark));
+    --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+    --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+    --ink-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+    --ink-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --rim-highlight: light-dark(var(--rim-highlight-light), var(--rim-highlight-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+    --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+    --signal: light-dark(var(--signal-light), var(--signal-dark));
+    --slider-track: light-dark(var(--slider-track-light), var(--slider-track-dark));
+    --header-bg: light-dark(var(--header-bg-light), var(--header-bg-dark));
+    --nav-pill-bg: light-dark(var(--nav-pill-bg-light), var(--nav-pill-bg-dark));
+    --shadow-tint: light-dark(var(--shadow-tint-light), var(--shadow-tint-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}

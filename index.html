@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem('color-scheme') ?? 'light dark';
+      } catch {}
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBFD" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090B" />
+    <meta name="robots" content="index, follow" />
+    <title>ECO₂ — Student-Built Indoor CO₂ Sensor | 5-LED Air Monitor</title>
+    <meta
+      name="description"
+      content="ECO₂ is a student hardware startup building an affordable 3D-printed indoor CO₂, temperature, and humidity sensor from scratch with five intuitive front LEDs and local ESP32 Wi-Fi."
+    />
+    <link rel="canonical" href="https://eco2.cloud/" />
+    <link rel="alternate" hreflang="en" href="https://eco2.cloud/" />
+    <link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs" />
+    <link rel="alternate" hreflang="x-default" href="https://eco2.cloud/" />
+    <meta property="og:title" content="ECO₂ — Student-Built Indoor CO₂ Sensor | 5-LED Air Monitor" />
+    <meta
+      property="og:description"
+      content="ECO₂ is a student hardware startup building an affordable 3D-printed indoor CO₂, temperature, and humidity sensor from scratch with five intuitive front LEDs and local ESP32 Wi-Fi."
+    />
+    <meta property="og:url" content="https://eco2.cloud/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="ECO₂ Air Sensors" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://eco2.cloud/images/prototype-workbench.jpg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:image:alt" content="3D-printed white ECO2 indoor air sensor prototype with five green front LEDs" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ECO₂ — Student-Built Indoor CO₂ Sensor | 5-LED Air Monitor" />
+    <meta
+      name="twitter:description"
+      content="Student hardware startup building a 3D-printed indoor CO₂ sensor from scratch with five front LEDs and local ESP32 Wi-Fi."
+    />
+    <meta name="twitter:image" content="https://eco2.cloud/images/prototype-workbench.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <script id="eco2-jsonld" type="application/ld+json">
+      [{"@context":"https://schema.org","@type":"WebSite","name":"ECO₂ Air Sensors","url":"https://eco2.cloud/"}]
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <h1>ECO₂ — Student-Built Indoor CO₂ Sensor</h1>
+      <p>Student hardware startup building an indoor carbon dioxide, temperature, and humidity monitor from scratch.</p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

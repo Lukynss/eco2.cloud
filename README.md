@@ -1,70 +1,37 @@
-# Getting Started with Create React App
+# ECO₂ — Student-Built Indoor Air Sensor (`eco2.cloud`)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Website and interactive 3D hardware viewer for **ECO₂**, a student hardware startup building an affordable indoor CO₂, temperature, and humidity sensor from scratch.
 
-## Available Scripts
+## Hardware Overview
 
-In the project directory, you can run:
+- **Enclosure**: 3D-printed matte-white PLA rectangular bar with rounded left/right sides, flat front face, and zero display clutter.
+- **Five Front LEDs**:
+  - `≤ 1,000 ppm`: all 5 LEDs stay green
+  - `1,100–1,500 ppm`: +1 LED shifts from green to orange every `100 ppm`
+  - `1,600–2,000 ppm`: +1 LED shifts from orange to red every `100 ppm`
+  - `> 2,000 ppm`: all 5 red LEDs blink continuously
+- **Rear I/O & Airflow**: Rear circular air-intake opening and USB-C power port.
+- **Optional Underglow & Connectivity**: Toggleable bottom ambient underglow in the interactive 360° WebGL viewer, plus local ESP32 Wi-Fi telemetry without mandatory cloud accounts.
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Bilingual (`EN` + `CS`)**: Full English (`/`, `/how-it-works`, `/co2-levels`, `/ndir-vs-eco2`, `/science`, `/story`, `/faq`) and Czech (`/cs`, `/cs/...`) routes.
+- **Interactive 360° Three.js Viewer**: Real-time PPM slider, preset room scenarios, front/rear camera presets, and underglow toggle.
+- **Static SEO Prerendering**: Build-time HTML generation for all 14 localized routes with canonical URLs, `hreflang` alternates, Open Graph / Twitter cards, Schema.org JSON-LD (`WebSite`, `Product`, `TechArticle`, `FAQPage`, `AboutPage`), `sitemap.xml`, and `robots.txt`.
+- **Light & Dark Theme**: System-aware light/dark theme with persistent preference toggle.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+- React 19 + Vite 8 + Tailwind CSS v4
+- Three.js (`three`) + Motion (`motion/react`)
+- Self-hosted Manrope Variable & IBM Plex Mono fonts
+- Vitest + React Testing Library
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Development
 
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+npm install
+npm run dev      # Start local dev server
+npm test         # Run unit and route tests
+npm run build    # Build bundle + prerender static SEO routes into build/
+```
