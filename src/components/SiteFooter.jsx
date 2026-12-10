@@ -1,11 +1,6 @@
 import React from 'react';
-import {
-  FacebookLogo,
-  GithubLogo,
-  InstagramLogo,
-  XLogo,
-} from '@phosphor-icons/react';
-import { SOCIAL_LINKS, getCopy } from '../data/airContent';
+import { FacebookLogo, GithubLogo, InstagramLogo, XLogo } from '@phosphor-icons/react';
+import { SOCIAL_LINKS, getCopy } from '../data/schoolContent';
 import { RouteLink, useRouter } from '../router';
 import { BrandMark } from './BrandMark';
 import { LanguageSwitch } from './LanguageSwitch';
@@ -23,64 +18,55 @@ export function SiteFooter() {
   const t = getCopy(lang);
 
   return (
-    <footer className="vercel-divider bg-[var(--surface-canvas)]">
-      <div className="site-shell vercel-rail vercel-cross py-12">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-          <div>
-            <RouteLink
-              to="/"
-              aria-label={t.homeAria}
-              className="inline-block py-1 no-underline"
-            >
-              <BrandMark />
-            </RouteLink>
-            <p className="mt-2 text-sm text-[var(--ink-secondary)]">
-              {t.footer.tagline}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-5">
-            <nav aria-label="Footer">
-              <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0">
-                {t.footerLinks.map((item) => (
-                  <li key={item.href}>
-                    <RouteLink
-                      to={item.href}
-                      className="text-sm font-medium text-[var(--ink-secondary)] no-underline transition-colors hover:text-[var(--ink-primary)]"
-                    >
-                      {item.label}
-                    </RouteLink>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="flex items-center gap-2" aria-label="Social links">
-              {SOCIAL_LINKS.map((item) => {
-                const Icon = SOCIAL_ICON[item.name];
-                return (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={item.label}
-                    className="r-pill inline-flex h-9 w-9 items-center justify-center border border-[var(--border-subtle)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
-                  >
-                    <Icon size={16} weight="regular" aria-hidden="true" />
-                  </a>
-                );
-              })}
-            </div>
-          </div>
+    <footer className="site-shell">
+      <div className="grid gap-10 border-t border-hairline py-14 md:grid-cols-12 md:gap-8">
+        <div className="md:col-span-5">
+          <RouteLink to="/" aria-label={t.homeAria} className="inline-block py-1 no-underline">
+            <BrandMark />
+          </RouteLink>
+          <p className="m-0 mt-3 max-w-[38ch] text-sm leading-relaxed text-ink-2">{t.footer.tagline}</p>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--ink-muted)]">
-          <span>© 2026 ECO₂ · eco2.cloud</span>
-          <div className="flex items-center gap-2.5">
-            <LanguageSwitch />
-            <ThemeToggle />
-          </div>
+        <nav aria-label={t.footerNavAria} className="md:col-span-4 md:col-start-7">
+          <ul className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-2.5 p-0">
+            {t.navLinks.map((item) => (
+              <li key={item.href}>
+                <RouteLink
+                  to={item.href}
+                  className="text-sm font-medium text-ink-2 no-underline transition-colors hover:text-ink"
+                >
+                  {item.label}
+                </RouteLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <ul aria-label={t.footer.socialAria} className="m-0 flex list-none items-start gap-1 p-0 md:col-span-2 md:justify-end">
+          {SOCIAL_LINKS.map((item) => {
+            const Icon = SOCIAL_ICON[item.name];
+            return (
+              <li key={item.name}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-control text-ink-2 transition-colors hover:bg-muted hover:text-ink"
+                >
+                  <Icon size={17} weight="regular" aria-hidden="true" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline py-6">
+        <p className="m-0 text-sm text-ink-3">{t.footer.copyright}</p>
+        <div className="flex items-center gap-2">
+          <LanguageSwitch />
+          <ThemeToggle />
         </div>
       </div>
     </footer>

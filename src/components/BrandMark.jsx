@@ -9,16 +9,16 @@ export function BrandMark({ className = '' }) {
         viewBox="0 0 64 64"
         fill="currentColor"
         aria-hidden="true"
-        className="shrink-0 text-[var(--ink-primary)]"
+        className="shrink-0 text-ink"
       >
         <path
           d="M32 3 59 18 32 33 5 18Z"
           className="transition-transform duration-300 ease-out group-hover/brand:-translate-y-[2px]"
         />
-        <path d="M4 23 29 37 29 61 4 47Z" opacity="0.58" />
-        <path d="M35 37 60 23 60 47 35 61Z" opacity="0.82" />
+        <path d="M4 23 29 37 29 61 4 47Z" opacity="0.45" />
+        <path d="M35 37 60 23 60 47 35 61Z" opacity="0.78" />
       </svg>
-      <span className="text-[1.05rem] font-semibold tracking-[-0.03em] text-[var(--ink-primary)]">
+      <span className="text-[1.06rem] font-semibold tracking-[-0.035em] text-ink">
         ECO<sub className="text-[0.68em] font-semibold">2</sub>
       </span>
     </span>

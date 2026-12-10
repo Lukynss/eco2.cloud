@@ -39,7 +39,7 @@ function injectRouteSeo(baseHtml, meta) {
   const navHtml = cards
     .map(
       (c) =>
-        `<li><a href="${prefix}${c.to}">${escapeHtml(c.title)}</a> — ${escapeHtml(c.summary)}</li>`
+        `<li><a href="${prefix}${c.to}">${escapeHtml(c.title)}</a>: ${escapeHtml(c.summary)}</li>`
     )
     .join('');
 

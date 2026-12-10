@@ -1,16 +1,15 @@
 {
+  "name": "ECO₂ | Live 3D air quality monitoring for schools",
   "short_name": "ECO₂",
-  "name": "ECO₂ Air Sensors",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#09090B",
   "icons": [
     {
       "src": "/favicon.svg",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "type": "image/svg+xml"
     }
-  ],
-  "start_url": "/",
-  "display": "standalone",
-  "theme_color": "#09090B",
-  "background_color": "#FBFBFD"
+  ]
 }

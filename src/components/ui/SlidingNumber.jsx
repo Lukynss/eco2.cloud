@@ -19,12 +19,15 @@ function formatNumber(num, decimals, useGrouping, lang) {
     });
   }
   const rounded = Math.round(num);
-  return useGrouping ? rounded.toLocaleString(locale) : String(rounded);
+  return useGrouping
+    ? rounded.toLocaleString(locale, { useGrouping: 'always' })
+    : String(rounded);
 }
 
 export function SlidingNumber({
   value,
   grouping = false,
+  tabular = true,
   className = '',
   style,
 }) {
@@ -62,7 +65,7 @@ export function SlidingNumber({
   });
 
   return (
-    <span className={`font-mono-num inline-block ${className}`} style={style}>
+    <span className={`${tabular ? 'tabular ' : ''}inline-block ${className}`} style={style}>
       {display}
     </span>
   );

@@ -1,178 +1,209 @@
-import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, FilePdf } from '@phosphor-icons/react';
-import { getCopy } from '../data/airContent';
-import { useRouter } from '../router';
-import { EditorialFade } from './ui/EditorialReveal';
+import React, { useRef, useState } from 'react';
+import { COGNITIVE_STUDY, formatNumber, getCopy } from '../data/schoolContent';
+import { RouteLink, useRouter } from '../router';
 import { SlidingNumber } from './ui/SlidingNumber';
 
-export function ScienceSection() {
-  const { lang } = useRouter();
-  const t = getCopy(lang).science;
-  const [selectedId, setSelectedId] = useState(t.profiles[0].id);
-  const reduceMotion = useReducedMotion();
+function CognitiveCurve({ activeId, lang }) {
+  const W = 440;
+  const H = 170;
+  const padL = 22;
+  const padR = 26;
+  const padT = 18;
+  const padB = 30;
 
-  const activeProfile =
-    t.profiles.find((p) => p.id === selectedId) ?? t.profiles[0];
+  const minPpm = 450;
+  const maxPpm = 1650;
+  const toX = (ppm) => padL + ((ppm - minPpm) / (maxPpm - minPpm)) * (W - padL - padR);
+  const toY = (score) => padT + ((105 - score) / 70) * (H - padT - padB);
+
+  const pts = COGNITIVE_STUDY.map((d) => ({ ...d, x: toX(d.ppm), y: toY(d.score) }));
+  const lineD = `M ${pts[0].x} ${pts[0].y} C ${(pts[0].x + pts[1].x) / 2} ${pts[0].y}, ${(pts[0].x + pts[1].x) / 2} ${pts[1].y}, ${pts[1].x} ${pts[1].y} C ${(pts[1].x + pts[2].x) / 2} ${pts[1].y}, ${(pts[1].x + pts[2].x) / 2} ${pts[2].y}, ${pts[2].x} ${pts[2].y}`;
+  const limitX = toX(1500);
 
   return (
-    <section
-      id="science"
-      className="vercel-divider bg-[var(--surface-elevated)]"
-    >
-      <div className="site-shell vercel-rail vercel-cross section-space">
-        <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-12">
-          <figure className="md:col-span-4">
-            <a
-              href="https://news.harvard.edu/gazette/wp-content/uploads/2015/10/ehp.1510037.acco.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t.pdfAria}
-              className="r-panel surface-card block overflow-hidden p-3 transition-transform duration-300 ease-out hover:-translate-y-1"
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-[175px] w-full overflow-visible" aria-hidden="true">
+      {/* Legal Czech school limit 1,500 ppm vertical marker */}
+      <line
+        x1={limitX}
+        y1={padT - 4}
+        x2={limitX}
+        y2={H - padB + 4}
+        stroke="var(--status-crit)"
+        strokeDasharray="4 4"
+        strokeOpacity="0.65"
+        strokeWidth="1.25"
+      />
+      <text
+        x={limitX - 6}
+        y={padT + 8}
+        textAnchor="end"
+        fontSize="10"
+        fontFamily="var(--font-mono-stack)"
+        fill="var(--status-crit)"
+      >
+        {lang === 'cs' ? '1 500 ppm limit' : '1,500 ppm limit'}
+      </text>
+
+      {/* Baseline gridline */}
+      <line
+        x1={padL}
+        y1={H - padB}
+        x2={W - padR}
+        y2={H - padB}
+        stroke="var(--hairline-strong)"
+        strokeWidth="1"
+      />
+
+      <path
+        d={lineD}
+        fill="none"
+        stroke="var(--ink)"
+        strokeOpacity="0.4"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+
+      {pts.map((p) => {
+        const isActive = p.id === activeId;
+        const tone = p.score === 100 ? 'var(--status-good)' : p.score === 85 ? 'var(--status-warn)' : 'var(--status-crit)';
+        return (
+          <g key={p.id}>
+            <circle
+              cx={p.x}
+              cy={p.y}
+              r={isActive ? 7 : 4.5}
+              fill={isActive ? tone : 'var(--surface)'}
+              stroke={tone}
+              strokeWidth="2.5"
+            />
+            <text
+              x={p.x}
+              y={H - 10}
+              textAnchor="middle"
+              fontSize="10.5"
+              fontFamily="var(--font-mono-stack)"
+              fill={isActive ? 'var(--ink)' : 'var(--ink-muted)'}
+              fontWeight={isActive ? '600' : '400'}
             >
-              <img
-                src="/images/study-preview.png"
-                alt={t.imgAlt}
-                width={918}
-                height={1188}
-                loading="lazy"
-                className="r-item block aspect-[918/1188] w-full object-cover"
-              />
-            </a>
-            <figcaption className="mt-3 flex items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
-              <span>Allen et al. (2015)</span>
-              <a
-                href="https://news.harvard.edu/gazette/wp-content/uploads/2015/10/ehp.1510037.acco.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-[var(--ink-primary)] no-underline hover:underline"
-              >
-                <FilePdf size={14} weight="regular" aria-hidden="true" />
-                <span>PDF</span>
-              </a>
-            </figcaption>
-          </figure>
+              {formatNumber(p.ppm, lang)}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
 
-          <div className="md:col-span-8">
-            <EditorialFade>
-              <h2 className="text-3xl font-semibold tracking-[-0.03em] text-[var(--ink-primary)] sm:text-4xl">
-                {t.heading}
-              </h2>
+export function ScienceSection({ showReadMore = true }) {
+  const { lang, path } = useRouter();
+  const t = getCopy(lang).science;
+  const [selectedId, setSelectedId] = useState('elevated');
+  const tabRefs = useRef([]);
+  const active = COGNITIVE_STUDY.find((item) => item.id === selectedId) || COGNITIVE_STUDY[2];
 
-              <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-[var(--ink-secondary)]">
-                {t.leadBefore}
-                <cite className="font-medium not-italic text-[var(--ink-primary)]">
-                  {t.leadJournal}
-                </cite>
-                {t.leadAfter}
-              </p>
-            </EditorialFade>
+  function onKeyDown(event, index) {
+    const last = COGNITIVE_STUDY.length - 1;
+    let next = null;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = index === last ? 0 : index + 1;
+    if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = index === 0 ? last : index - 1;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = last;
+    if (next === null) return;
+    event.preventDefault();
+    setSelectedId(COGNITIVE_STUDY[next].id);
+    tabRefs.current[next]?.focus();
+  }
 
-            <div className="mt-8 border-t border-[var(--border-subtle)] pt-6">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <span className="text-sm font-medium text-[var(--ink-primary)]">
-                  {t.compareLabel}
-                </span>
+  return (
+    <section id="science" aria-labelledby="science-heading" className="site-shell">
+      <div className="section section-rule">
+        <div className="max-w-[44rem]">
+          <h2 id="science-heading" className="type-h2 m-0 text-ink">
+            {t.heading}
+          </h2>
+          <p className="type-lead m-0 mt-4">{t.lead}</p>
+        </div>
 
-                <div
-                  className="inline-flex border-b border-[var(--border-subtle)]"
-                  role="tablist"
-                  aria-label={t.tabAria}
+        <div className="bento-tile mt-10 grid gap-5 p-5 sm:p-7 lg:grid-cols-12">
+          <div
+            role="tablist"
+            aria-label={t.tabsAria}
+            aria-orientation="vertical"
+            className="flex min-w-0 flex-col gap-2 lg:col-span-4"
+          >
+            {COGNITIVE_STUDY.map((item, index) => {
+              const selected = item.id === active.id;
+              return (
+                <button
+                  key={item.id}
+                  ref={(el) => {
+                    tabRefs.current[index] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`study-tab-${item.id}`}
+                  aria-selected={selected}
+                  aria-controls="study-panel"
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setSelectedId(item.id)}
+                  onKeyDown={(event) => onKeyDown(event, index)}
+                  className={`flex flex-col items-start gap-0.5 rounded-[12px] border px-4 py-3.5 text-left transition-colors ${
+                    selected
+                      ? 'border-hairline-strong bg-surface shadow-xs'
+                      : 'border-transparent hover:bg-surface/60'
+                  }`}
                 >
-                  {t.profiles.map((profile) => {
-                    const active = profile.id === activeProfile.id;
-                    return (
-                      <button
-                        key={profile.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setSelectedId(profile.id)}
-                        className={`font-mono-num relative px-3.5 py-2 text-xs font-medium transition-colors ${
-                          active
-                            ? 'text-[var(--ink-primary)]'
-                            : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
-                        }`}
-                      >
-                        {profile.ppmLabel}
-                        {active && (
-                          <motion.span
-                            layoutId="eco2-study-underline"
-                            transition={
-                              reduceMotion
-                                ? { duration: 0 }
-                                : { type: 'spring', stiffness: 380, damping: 32 }
-                            }
-                            className="absolute inset-x-0 -bottom-[1px] h-[1.5px] bg-[var(--ink-primary)]"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+                  <span
+                    className={`tabular text-base font-semibold tracking-[-0.02em] ${
+                      selected ? 'text-ink' : 'text-ink-2'
+                    }`}
+                  >
+                    {formatNumber(item.ppm, lang)} ppm
+                  </span>
+                  <span className="text-xs text-ink-3">{item.context[lang]}</span>
+                </button>
+              );
+            })}
+          </div>
 
-              <div className="mt-6 space-y-4">
-                {activeProfile.domains.map((domain, idx) => (
-                  <div key={idx}>
-                    <div className="flex items-baseline justify-between text-sm">
-                      <span className="font-medium text-[var(--ink-primary)]">
-                        {domain.name}
-                      </span>
-                      <span className="font-mono-num text-xs text-[var(--ink-secondary)]">
-                        <SlidingNumber value={domain.score} />%
-                      </span>
-                    </div>
-                    <div className="r-pill mt-2 h-1.5 w-full overflow-hidden bg-[var(--surface-muted)]">
-                      <motion.div
-                        initial={false}
-                        animate={{ width: `${domain.score}%` }}
-                        transition={
-                          reduceMotion
-                            ? { duration: 0 }
-                            : { type: 'spring', stiffness: 170, damping: 26 }
-                        }
-                        className="r-pill h-full bg-[var(--signal)]"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <p className="mt-4 text-sm text-[var(--ink-secondary)]">
-                <strong className="font-medium text-[var(--ink-primary)]">
-                  {activeProfile.label}:
-                </strong>{' '}
-                {activeProfile.summary}
+          <div
+            id="study-panel"
+            role="tabpanel"
+            aria-labelledby={`study-tab-${active.id}`}
+            className="inner-panel grid min-w-0 items-center gap-6 p-6 sm:grid-cols-12 lg:col-span-8"
+          >
+            <div className="sm:col-span-5">
+              <p className="m-0 flex items-start gap-1 text-ink">
+                <SlidingNumber
+                  tabular={false}
+                  value={active.score}
+                  className="text-[clamp(4.2rem,3.5rem+3.5vw,6.2rem)] leading-[0.9] font-semibold tracking-[-0.055em]"
+                />
+                <span className="mt-[0.22em] text-3xl leading-none font-semibold tracking-[-0.04em]">
+                  %
+                </span>
               </p>
+              <p className="m-0 mt-3 text-sm leading-snug text-ink-2">{t.scoreCaption}</p>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-6 border-t border-[var(--border-subtle)] pt-6">
-              <dl className="flex flex-wrap gap-8">
-                {t.benchmarks.map((item) => (
-                  <div key={item.range}>
-                    <dt className="font-mono-num text-sm font-semibold text-[var(--ink-primary)]">
-                      {item.range}
-                    </dt>
-                    <dd className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                      {item.meaning}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+            <div className="sm:col-span-7">
+              <CognitiveCurve activeId={active.id} lang={lang} />
+            </div>
 
-              <a
-                href="https://pubmed.ncbi.nlm.nih.gov/26502459/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 border-b border-[var(--border-strong)] pb-0.5 text-sm font-medium text-[var(--ink-primary)] no-underline hover:border-[var(--ink-primary)]"
-              >
-                <span>PubMed (2016)</span>
-                <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
-              </a>
+            <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-hairline pt-4 sm:col-span-12">
+              <p className="tabular m-0 text-sm font-semibold text-ink">{t.limitValue}</p>
+              <p className="m-0 text-xs text-ink-2">{t.limitCaption}</p>
             </div>
           </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-baseline justify-between gap-4">
+          <p className="m-0 max-w-[60ch] text-xs text-ink-3">{t.source}</p>
+          {showReadMore && path !== '/science' && (
+            <RouteLink to="/science" className="text-link text-xs">
+              {t.readMore}
+            </RouteLink>
+          )}
         </div>
       </div>
     </section>

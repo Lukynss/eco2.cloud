@@ -4,17 +4,15 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/cs", "destination": "/cs/index.html" },
-    { "source": "/cs/how-it-works", "destination": "/cs/how-it-works/index.html" },
-    { "source": "/cs/co2-levels", "destination": "/cs/co2-levels/index.html" },
-    { "source": "/cs/ndir-vs-eco2", "destination": "/cs/ndir-vs-eco2/index.html" },
+    { "source": "/cs/platform", "destination": "/cs/platform/index.html" },
+    { "source": "/cs/hardware", "destination": "/cs/hardware/index.html" },
+    { "source": "/cs/installation", "destination": "/cs/installation/index.html" },
     { "source": "/cs/science", "destination": "/cs/science/index.html" },
-    { "source": "/cs/story", "destination": "/cs/story/index.html" },
     { "source": "/cs/faq", "destination": "/cs/faq/index.html" },
-    { "source": "/how-it-works", "destination": "/how-it-works/index.html" },
-    { "source": "/co2-levels", "destination": "/co2-levels/index.html" },
-    { "source": "/ndir-vs-eco2", "destination": "/ndir-vs-eco2/index.html" },
+    { "source": "/platform", "destination": "/platform/index.html" },
+    { "source": "/hardware", "destination": "/hardware/index.html" },
+    { "source": "/installation", "destination": "/installation/index.html" },
     { "source": "/science", "destination": "/science/index.html" },
-    { "source": "/story", "destination": "/story/index.html" },
     { "source": "/faq", "destination": "/faq/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]

@@ -5,7 +5,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/" />
     <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/" />
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,61 +14,61 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/" />
     <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/" />
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://eco2.cloud/how-it-works</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/how-it-works" />
-    <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/how-it-works" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/how-it-works" />
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://eco2.cloud/platform</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/platform" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/platform" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/platform" />
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://eco2.cloud/cs/how-it-works</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/how-it-works" />
-    <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/how-it-works" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/how-it-works" />
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://eco2.cloud/cs/platform</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/platform" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/platform" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/platform" />
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://eco2.cloud/co2-levels</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/co2-levels" />
-    <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/co2-levels" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/co2-levels" />
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://eco2.cloud/hardware</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/hardware" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/hardware" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/hardware" />
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://eco2.cloud/cs/co2-levels</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/co2-levels" />
-    <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/co2-levels" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/co2-levels" />
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://eco2.cloud/cs/hardware</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/hardware" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/hardware" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/hardware" />
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://eco2.cloud/ndir-vs-eco2</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/ndir-vs-eco2" />
-    <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/ndir-vs-eco2" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/ndir-vs-eco2" />
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://eco2.cloud/installation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/installation" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/installation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/installation" />
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://eco2.cloud/cs/ndir-vs-eco2</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/ndir-vs-eco2" />
-    <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/ndir-vs-eco2" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/ndir-vs-eco2" />
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://eco2.cloud/cs/installation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/installation" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/installation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/installation" />
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -77,7 +77,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/science" />
     <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/science" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/science" />
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -86,25 +86,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/science" />
     <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/science" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/science" />
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://eco2.cloud/story</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/story" />
-    <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/story" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/story" />
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://eco2.cloud/cs/story</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/story" />
-    <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/story" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/story" />
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -113,7 +95,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/faq" />
     <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/faq" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/faq" />
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -122,7 +104,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://eco2.cloud/faq" />
     <xhtml:link rel="alternate" hreflang="cs" href="https://eco2.cloud/cs/faq" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eco2.cloud/faq" />
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

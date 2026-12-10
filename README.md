@@ -1,29 +1,24 @@
-# ECO₂ — Student-Built Indoor Air Sensor (`eco2.cloud`)
+# ECO₂: 3D school air quality platform (`eco2.cloud`)
 
-Website and interactive 3D hardware viewer for **ECO₂**, a student hardware startup building an affordable indoor CO₂, temperature, and humidity sensor from scratch.
+B2B SaaS website and interactive 3D school digital twin for **ECO₂**: turnkey installation of off-the-shelf **IKEA air quality sensors** (**ALPSTUGA** Matter/Thread CO₂ & **VINDSTYRKA** Zigbee), local **Home Assistant** backend, and an interactive **3D building model** for school principals, caretakers, and municipal founders.
 
-## Hardware Overview
+## What ECO₂ Delivers
 
-- **Enclosure**: 3D-printed matte-white PLA rectangular bar with rounded left/right sides, flat front face, and zero display clutter.
-- **Five Front LEDs**:
-  - `≤ 1,000 ppm`: all 5 LEDs stay green
-  - `1,100–1,500 ppm`: +1 LED shifts from green to orange every `100 ppm`
-  - `1,600–2,000 ppm`: +1 LED shifts from orange to red every `100 ppm`
-  - `> 2,000 ppm`: all 5 red LEDs blink continuously
-- **Rear I/O & Airflow**: Rear circular air-intake opening and USB-C power port.
-- **Optional Underglow & Connectivity**: Toggleable bottom ambient underglow in the interactive 360° WebGL viewer, plus local ESP32 Wi-Fi telemetry without mandatory cloud accounts.
+- **Zero Custom Hardware Manufacturing**: Uses CE-certified, mass-produced **IKEA ALPSTUGA** (CO₂, PM2.5, temperature, humidity via Matter/Thread) and **IKEA VINDSTYRKA** (PM2.5, tVOC, Zigbee mesh router).
+- **Turnkey School Installation**: Weekend mounting across classrooms, Thread/Zigbee mesh coverage, and local Home Assistant mini-server setup.
+- **Interactive 3D School Digital Twin**: Floor-by-floor Three.js WebGL building model with live room CO₂ status, principal KPIs, and automated hygiene alerts (Czech Decree 410/2005 Sb., `1,500 ppm` threshold).
+- **Mobbin-grade minimalist SaaS design system**: crisp alabaster light (`#FBFBFD`) and obsidian dark (`#08090A`) palettes, tonal framing trays, hairline specular borders, monochrome pill CTAs, interactive full-width 3D school workspace with live floating pins and daily CO₂ sparkline, plus interactive hardware, notification, automation, and school cost estimator widgets.
 
 ## Features
 
-- **Bilingual (`EN` + `CS`)**: Full English (`/`, `/how-it-works`, `/co2-levels`, `/ndir-vs-eco2`, `/science`, `/story`, `/faq`) and Czech (`/cs`, `/cs/...`) routes.
-- **Interactive 360° Three.js Viewer**: Real-time PPM slider, preset room scenarios, front/rear camera presets, and underglow toggle.
-- **Static SEO Prerendering**: Build-time HTML generation for all 14 localized routes with canonical URLs, `hreflang` alternates, Open Graph / Twitter cards, Schema.org JSON-LD (`WebSite`, `Product`, `TechArticle`, `FAQPage`, `AboutPage`), `sitemap.xml`, and `robots.txt`.
-- **Light & Dark Theme**: System-aware light/dark theme with persistent preference toggle.
+- **Bilingual (`CS` + `EN`)**: Full English (`/`, `/platform`, `/hardware`, `/installation`, `/science`, `/faq`) and Czech (`/cs`, `/cs/...`) routes.
+- **Static SEO Prerendering**: Build-time HTML generation for all 12 localized routes with canonical URLs, `hreflang` alternates, Open Graph / Twitter metadata, Schema.org JSON-LD, `sitemap.xml`, and `robots.txt`.
+- **Light & Dark Theme**: System-aware light/dark theme synced between header and footer toggles.
 
 ## Tech Stack
 
 - React 19 + Vite 8 + Tailwind CSS v4
-- Three.js (`three`) + Motion (`motion/react`)
+- Three.js (`SchoolTwin3D.jsx`) + Motion (`motion/react`) + Phosphor Icons
 - Self-hosted Manrope Variable & IBM Plex Mono fonts
 - Vitest + React Testing Library
 

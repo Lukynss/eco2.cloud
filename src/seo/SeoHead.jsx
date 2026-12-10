@@ -55,7 +55,7 @@ export function SeoHead({ lang = 'en', path = '/' }) {
     upsertMeta('property', 'og:description', meta.description);
     upsertMeta('property', 'og:url', canonicalUrl);
     upsertMeta('property', 'og:locale', meta.locale);
-    upsertMeta('property', 'og:site_name', 'ECO₂ Air Sensors');
+    upsertMeta('property', 'og:site_name', 'ECO₂');
     upsertMeta('property', 'og:type', meta.ogType || 'website');
     upsertMeta('property', 'og:image', DEFAULT_OG_IMAGE);
 
